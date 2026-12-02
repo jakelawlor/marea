@@ -75,6 +75,10 @@ df[bad_inds,names(metrics)] <- NA
 df <- df %>% dplyr::mutate(longitude=as.numeric(longitude),
                            latitude=as.numeric(latitude))
 
+df <- df %>% mutate(time = lubridate::year(time)) 
+
+
+
 # #**************************
 # Convert to ea_spatial
 
@@ -100,7 +104,7 @@ for (metric in names(metrics)) {
     time_descriptor = "Annual",
     units        = "Day of year",
     source_citation = "SOPhyE group, DFO",
-    temporal_coverage = paste0(year(range(time(r))),collapse="-"),
+    temporal_coverage = paste0((range(time(r))),collapse="-"),
     variable_name= metric
   )
   # Assign the object to a variable with the name from metric
